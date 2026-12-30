@@ -1,20 +1,5 @@
-// ---------------------------------------------------------------------------
-// CONFIGURACIÓN DE FIREBASE
-//
-// Este archivo tiene la misma forma que genera `flutterfire configure`.
-// Los valores "REEMPLAZAR_..." son marcadores de posición: mientras sigan
-// presentes, la aplicación NO intenta inicializar Firebase y arranca en modo
-// demo.
-//
-// Para conectar el release candidate a un proyecto real:
-//   1. Crea el proyecto y registra la app Android (pe.edu.unsaac.wallet_unsaac).
-//   2. Ejecuta:  flutterfire configure
-//   3. Selecciona el proyecto y la plataforma android.
-//   4. Este archivo se sobrescribe con la configuración real.
-//   5. Ejecuta la app con:  flutter run --dart-define=USE_FIREBASE=true
-//
-// No escribas credenciales a mano ni subas archivos privados al repositorio.
-// ---------------------------------------------------------------------------
+// Opciones locales de Android. El archivo de definiciones se mantiene fuera de Git.
+// flutter run --dart-define=USE_FIREBASE=true --dart-define-from-file=../../firebase.android.local.json
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
@@ -32,10 +17,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'REEMPLAZAR_API_KEY',
-    appId: 'REEMPLAZAR_APP_ID',
-    messagingSenderId: 'REEMPLAZAR_MESSAGING_SENDER_ID',
-    projectId: 'REEMPLAZAR_PROJECT_ID',
-    storageBucket: 'REEMPLAZAR_PROJECT_ID.firebasestorage.app',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY'),
+    appId: String.fromEnvironment('FIREBASE_APP_ID'),
+    messagingSenderId: String.fromEnvironment('FIREBASE_SENDER_ID'),
+    projectId: String.fromEnvironment('FIREBASE_PROJECT_ID'),
+    storageBucket: String.fromEnvironment('FIREBASE_STORAGE_BUCKET'),
   );
 }
