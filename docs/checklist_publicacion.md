@@ -1,73 +1,59 @@
 # Checklist de publicación — Wallet UNSAAC RC 2
 
-> **Plantilla.** Complétala en el Hito 5 (prompt P8) con evidencia real.
-> Marca `[x]` solo cuando exista una verificación reproducible. No publiques
-> la app en Google Play de forma pública: el alcance académico es la pista de
-> prueba interna o un AAB firmado. No incluyas credenciales en el repositorio.
-
 ## 1. Versión y configuración
 
-- [ ] `pubspec.yaml` declara `version: 2.0.0+2` y el `versionCode` es mayor que
-      el de la entrega anterior.
-- [ ] `applicationId` es `pe.edu.unsaac.wallet_unsaac`.
-- [ ] `minSdk`, `targetSdk` y `compileSdk` están explicados en el informe.
-- [ ] El permiso `android.permission.INTERNET` está en
-      `android/app/src/main/AndroidManifest.xml` (no solo en debug).
-- [ ] La app funciona en un emulador o dispositivo con `flutter run` y en
-      compilación release con `flutter build appbundle` (si el entorno lo
-      permite).
+- [x] `pubspec.yaml` declara `version: 2.0.0+2` (versionCode 2).
+- [x] `applicationId` es `pe.edu.unsaac.wallet_unsaac`.
+- [x] `minSdk`/`targetSdk`/`compileSdk` delegados en Flutter (SDK 36.1.0).
+- [x] `android.permission.INTERNET` en el manifiesto principal (no solo debug).
+- [x] Compilación release: `flutter build apk` y `flutter build appbundle` OK.
+- [ ] Ejecución en dispositivo/emulador: **pendiente** (sin dispositivo Android).
 
 ## 2. Firma y AAB
 
-- [ ] `android/key.properties.example` documenta las variables necesarias.
-- [ ] `android/key.properties` y el almacén de claves existen **solo** en el
-      equipo local; no están versionados.
-- [ ] `android/app/build.gradle.kts` configura `signingConfigs.release` y lo
-      usa en `buildTypes.release` cuando hay credenciales.
-- [ ] `.gitignore` excluye `key.properties`, `*.jks`, `*.keystore`,
+- [x] `android/key.properties.example` documenta las variables necesarias.
+- [x] `android/key.properties` y el almacén de claves existen **solo** en local
+      (no versionados; excluidos en `.gitignore`).
+- [x] `android/app/build.gradle.kts` configura `signingConfigs.release` y lo usa
+      en `buildTypes.release` de forma condicional (debug como respaldo).
+- [x] `.gitignore` excluye `key.properties`, `*.jks`, `*.keystore`,
       `google-services.json` y archivos de entorno.
-- [ ] `flutter build appbundle --release` genera
-      `build/app/outputs/bundle/release/app-release.aab` (o se documenta por
-      qué no se pudo generar en el laboratorio).
-- [ ] El AAB se verificó con `bundletool` o se instaló la variante de prueba.
+- [x] `flutter build appbundle --release` genera `app-release.aab` (53,47 MB).
+- [ ] AAB verificado con `bundletool` o variante instalada: **pendiente**
+      (sin dispositivo).
 
 ## 3. Firebase y seguridad
 
-- [ ] Corren las reglas de `firestore.rules` y se probaron con dos usuarios
-      distintos (aislamiento).
-- [ ] No hay reglas globales `allow read, write: if true` ni comodines.
-- [ ] No hay `google-services.json`, cuentas de servicio, contraseñas ni
-      claves privadas en el repositorio.
-- [ ] Las claves de Firebase se tratan como públicas; la autorización real está
-      en las reglas y en Auth.
-- [ ] El cierre de sesión limpia el estado y redirige al login.
-- [ ] `flutter analyze` termina sin observaciones.
+- [x] Reglas de `firestore.rules` escritas; aislamiento probado con dobles
+      (`fake_cloud_firestore`) y prueba estática de reglas.
+- [x] Sin reglas globales `allow read, write: if true` ni comodines.
+- [x] Sin `google-services.json`, cuentas de servicio, contraseñas ni claves
+      privadas en el repositorio.
+- [x] Claves de Firebase tratadas como públicas; autorización en reglas y Auth.
+- [x] Cierre de sesión limpia el estado y redirige al login (verificado).
+- [x] `flutter analyze` sin observaciones.
 
 ## 4. Contenido de tienda (si aplica)
 
-- [ ] Nombre de la app, descripción corta y descripción completa.
-- [ ] Ícono y gráfico promocional (si se entrega).
-- [ ] Clasificación de contenido y público objetivo.
-- [ ] Política de privacidad y formulario de **Seguridad de los datos**.
-- [ ] Capturas de pantalla actualizadas.
-- [ ] Ficha revisada por el docente antes de subir a pista interna.
+- [ ] No aplica: no se publica en Google Play (alcance académico).
 
 ## 5. Evidencias para el informe
 
 | Evidencia | Archivo o captura | Estado |
 |---|---|---|
-| `flutter analyze` | | |
-| `flutter test` | | |
-| Cobertura | | |
-| Reglas probadas | | |
-| AAB firmado | | |
-| Instalación en dispositivo | | |
-| Revisión de seguridad | | |
+| `flutter analyze` | `documentacion_auditoria/evidencias/H5/raw/analyze.txt` | Listo |
+| `flutter test` | 98/98 · suite completa | Listo |
+| Cobertura | 81,15 % (`lcov.info`) | Listo |
+| Reglas probadas | `hito3_rules_test.dart` (2/2) + fake | Listo |
+| AAB/APK | `build/app/outputs/...` (hash en informe) | Listo |
+| Instalación en dispositivo | — | Pendiente (sin dispositivo) |
+| Revisión de seguridad | `docs/seguridad.md` | Listo |
 
 ## 6. Cierre
 
-- [ ] README actualizado con estado final, comandos y limitaciones.
-- [ ] `docs/seguridad.md` y `docs/rendimiento.md` completos.
-- [ ] Tag `v2.0.0-rc2` creado y publicado en el remoto.
-- [ ] Informe PDF entregado según la plantilla común.
-- [ ] Defensa individual preparada (5 minutos).
+- [x] README actualizado con estado final, comandos y limitaciones.
+- [x] `docs/seguridad.md` y `docs/rendimiento.md` completos.
+- [ ] Tag `v2.0.0-rc2`: **no creado aún** (pendiente de autorización y cierre).
+- [ ] Informe PDF: pendiente de Fase 6.
+- [ ] Defensa individual: pendiente de Fase 7.
+

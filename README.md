@@ -8,10 +8,10 @@ Unidad II (EPL-UII)**: «Wallet UNSAAC: del prototipo al producto».
 - **Versión:** `2.0.0+2` (release candidate 2).
 - **Plataforma:** Android (`pe.edu.unsaac.wallet_unsaac`).
 - **Entorno verificado:** Flutter 3.44.9 · Dart 3.12.2.
-- **Estado inicial:** la app arranca en modo demo, `flutter analyze` está
-  limpio y las pruebas base pasan. Las pruebas de aceptación de los hitos 1 a 4
-  fallan en su mayoría a propósito (41 de 46; 5 ya pasan como línea base
-  parcial): son la especificación ejecutable de la evaluación.
+- **Estado final (H1–H5):** la app arranca en modo demo, `flutter analyze`
+  está limpio, la suite completa queda en verde (**98/98**) y la cobertura de
+  líneas alcanza **81,15 %**. Los hitos 1 a 4 están implementados y el release
+  candidate compila en **APK** y **AAB** (firma condicional).
 
 > Este repositorio **no contiene la solución**. Los `TODO(hitoN)` marcan los
 > puntos que debes completar con ayuda de la guía y de la IA generativa. Lee la
@@ -121,17 +121,16 @@ Decisiones relevantes:
 > La guía de la EPL-UII asigna un prompt efectivo (P0–P9) a cada hito. No
 > empieces a programar sin leer el contexto y los criterios de aceptación.
 
-### Estado esperado de las pruebas
+### Estado final de las pruebas
 
 ```text
-test/base/       30 pruebas   ✓ pasan desde el inicio
-test/acceptance/ 46 pruebas   ✗ 41 fallan al inicio · 5 pasan (línea base parcial)
+test/           98 pruebas  ✓ todas en verde
+test/base/      52 pruebas  ✓ (30 base + 22 propias)
+test/acceptance/ 46 pruebas ✓ (H1 6 + H2 12 + H3 10 + H4 18)
 ```
 
-Al terminar, `flutter test` debe ejecutar **toda** la suite sin fallos. Las
-pruebas de aceptación no son un adorno: definen el comportamiento mínimo
-observable. Si una prueba no cubre un caso que consideras importante, agrega
-la tuya en `test/base/` o en un archivo nuevo y documéntala en el informe.
+`flutter test` ejecuta **toda** la suite sin fallos. Se añadieron 22 pruebas
+propias (unitarias, BLoC y widget). Cobertura: **81,15 %** de líneas.
 
 ## Verificación de la entrega
 
@@ -246,22 +245,22 @@ Evita un único commit gigante: impide evaluar el proceso y la autoría.
 - `../02_Plantilla_Informe/`: formato común del informe.
 - `../04_Rubrica/`: rúbrica analítica de 100 puntos.
 
-## Limitaciones conocidas del estado inicial
+## Limitaciones y pendientes del release candidate
 
-- El botón de editar abre el formulario, pero `MovementUpdated` aún no está
-  implementado en el bloc.
-- Al reiniciar la app, la sesión no se restaura (`AuthStarted` pendiente).
-- Las rutas privadas son accesibles sin sesión (`authRedirect` pendiente).
-- En modo Firebase, el repositorio de Firestore lanza `UnimplementedError` y
-  las reglas están abiertas.
-- El clima colapsa todos los errores en un mensaje genérico y el botón
-  «Reintentar» aún no recarga.
-- El panel muestra totales, pero sin filtros efectivos, categorías ni gráficas.
-- No hay firma de release ni permiso de Internet en el manifiesto principal.
-- No se incluyen credenciales ni proyecto Firebase real.
+Resueltas en H1–H5: edición de movimientos (H1), restauración de sesión y rutas
+protegidas (H2), CRUD Firestore y reglas por propietario (H3), clima resiliente
+con reintento y panel con gráficas (H4), permiso INTERNET, firma condicional y
+artefactos de release (H5).
 
-Cada limitación corresponde a un hito y a un prompt de la guía. Al terminarlos,
-actualiza este README y los documentos de `docs/` con tus resultados reales.
+Pendientes de laboratorio (no bloqueantes para el código):
+
+- Sin dispositivo/emulador Android: no se verificó instalación, arranque ni
+  CRUD real contra Firestore desde un dispositivo.
+- La firma de release usa las claves de debug como respaldo porque no hay
+  `key.properties` local; para distribución real se requiere un almacén propio.
+- La etiqueta `v2.0.0-rc2` se crea solo al cierre de la entrega.
+
+Actualiza este README y los documentos de `docs/` con tus resultados reales.
 
 ## Uso de IA
 

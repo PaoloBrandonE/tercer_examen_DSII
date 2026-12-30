@@ -14,8 +14,8 @@
 | P4 | 29/12/2026 | DeepSeek | H3 | Implementar CRUD reactivo sobre `users/{uid}/transactions` (snapshots por `date` descendente, id como documento, batch) y `firestore.rules` por propietario con validación, sin cambiar contratos. | Repositorio con `watchSummary/add/update/remove/clear`, reglas de mínimo privilegio y 5 pruebas propias. | Aceptado | H3 10/10, propias 5/5, base+propias 42/42, analyze limpio, suite 71/88, cobertura 77,44 %. |
 | P5 | 29/12/2026 | DeepSeek | H4 | Cliente REST resiliente: clasificar timeout, HTTP≠200, conexión y JSON; reintento del clima. | `fetchCurrent` clasifica errores de dominio y `WeatherRetryRequested` reutiliza `_fetch`. | Aceptado | H4 clima 7/7 (6 repo + 1 bloc), propias 3/3, analyze limpio. |
 | P6 | 29/12/2026 | DeepSeek | H4 | Cálculo del panel (filtros, categorías, serie mensual) y gráficas PieChart/BarChart. | `DashboardCalculator` completo; `CategoryChart` y `MonthlyChart` con estados vacíos. | Aceptado | H4 panel 11/11, propias 4/4, suite 95/95, cobertura 80,01 %. |
-| P7 | | | H5 | | | | |
-| P8 | | | H5 | | | | |
+| P7 | 29/12/2026 | DeepSeek | H5 | Calidad: pruebas, cobertura, seguridad y rendimiento. | Suite 98/98 (22 propias), cobertura 81,15 %, escaneo de secretos limpio, revisión de rendimiento documentada. | Aceptado | analyze limpio, test 98/98, cobertura 81,15 %. |
+| P8 | 29/12/2026 | DeepSeek | H5 | Release: manifest, firma condicional, artefactos y documentación. | INTERNET en main, key.properties.example, signingConfigs condicional, docs y checklist completados. | Aceptado | `flutter build apk` y `appbundle` OK (53,5 MB). |
 | P9 | | | Cierre | | | | |
 | R1 | | | Corrección | | | | |
 | R2 | | | Corrección | | | | |

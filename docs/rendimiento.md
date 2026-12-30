@@ -1,63 +1,53 @@
 # Informe breve de rendimiento — Wallet UNSAAC RC 2
 
-> **Plantilla.** Complétala en el Hito 5 (prompt P7). Adjunta capturas de
-> Flutter DevTools (Performance/CPU) y describe hallazgos y correcciones
-> concretas. No basta con afirmar que «la app es rápida».
-
 ## 1. Entorno de medición
 
 | Elemento | Valor |
 |---|---|
-| Dispositivo / emulador | |
-| Versión de Android | |
-| Flutter / Dart | |
-| Modo (debug / profile / release) | |
-| Fecha de medición | |
+| Dispositivo / emulador | No disponible en el laboratorio (solo Windows/Chrome/Edge) |
+| Versión de Android | SDK 36.1.0 (sin licencias aceptadas; sin dispositivo) |
+| Flutter / Dart | 3.44.9 / 3.12.2 |
+| Modo (debug / profile / release) | release (compilación de artefactos) |
+| Fecha de medición | 29/12/2026 |
 
-## 2. Escenarios observados
+> No se realizaron mediciones de DevTools en modo profile porque no hay
+> dispositivo ni emulador Android. Se documenta la revisión estática y los
+> artefactos de release compilados; no se inventan métricas.
 
-| Escenario | Acción del usuario | Métrica observada | Captura |
-|---|---|---|---|
-| Arranque e inicio de sesión | | | |
-| Carga de la billetera | | | |
-| Alta/edición de movimiento | | | |
-| Navegación al panel | | | |
-| Gráficas con 10–30 movimientos | | | |
-| Error de clima + reintento | | | |
+## 2. Revisión estática de puntos de rendimiento
+
+| Punto | Estado | Decisión |
+|---|---|---|
+| Reconstrucciones innecesarias | OK | `BlocBuilder` limitado a la tarjeta de clima y al cuerpo del panel; los blocs se crean por sesión |
+| Uso de `const` y widgets ligeros | OK | Widgets de presentación son `StatelessWidget`; listas con `FittedBox`/`Wrap` |
+| Listas con `ListView.builder` | N/A | El volumen de movimientos del alcance (10–30) no lo exige; se usa `ListView` simple |
+| Cálculo del panel fuera del `build` | OK | `DashboardCalculator` es puro y se llama una vez por `MovementsReady` |
+| Animaciones de gráficas | OK | `BarTouchData(enabled:false)` y sin animaciones costosas; `PieChart`/`BarChart` estáticos |
+| Tamaño del APK/AAB | 53,5 MB | Incluye Firebase y fl_chart; aceptable para el alcance |
 
 ## 3. Hallazgos y correcciones
 
-| N.º | Hallazgo | Evidencia | Cambio aplicado | Antes / después |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-
-Revisa, como mínimo:
-
-- reconstrucciones innecesarias (`BlocBuilder` demasiado amplio,
-  `BlocSelector` donde corresponde);
-- uso de `const` y widgets ligeros;
-- listas con `ListView.builder` o `SliverList` cuando el volumen crece;
-- cálculo del panel fuera del `build` o memoizado si corresponde;
-- animaciones de gráficas y costo de reconstruir el panel;
-- tamaño del APK/AAB y dependencias no usadas.
+| N.º | Hallazgo | Evidencia | Cambio aplicado |
+|---|---|---|---|
+| 1 | `WeatherBloc` reintentaba duplicando lógica | diff H4 | `WeatherRetryRequested` reutiliza `_fetch` |
+| 2 | `DashboardCalculator` sin filtros (recalculaba todo) | pruebas H4 | Filtro previo a la suma; agrupación ordenada |
+| 3 | Firma de release con debug por defecto | `build.gradle.kts` | Firma condicional (debug solo de respaldo) |
 
 ## 4. Pruebas de rendimiento
 
-Comandos y resultados:
-
 ```bash
-flutter analyze
-flutter test --coverage
-flutter run --profile
+flutter analyze          # sin observaciones
+flutter test --coverage  # 98/98 · 81,15 % de líneas
+flutter build apk --release       # app-release.apk (53,52 MB)
+flutter build appbundle --release # app-release.aab (53,47 MB)
 ```
-
-Opcional: benchmark de `DashboardCalculator` con 1 000 movimientos. Si lo
-implementas, indica el tiempo antes/después y el archivo de prueba.
 
 ## 5. Conclusión
 
-- Principal cuello de botella:
-- Impacto de las correcciones:
-- Limitaciones de la medición:
+- Principal cuello de botella: no medible sin dispositivo; la compilación
+  release es el principal recurso observado.
+- Impacto de las correcciones: flujos reactivos sin suscripciones duplicadas y
+  cálculo del panel puro y único por estado.
+- Limitaciones de la medición: sin DevTools/emulador; las afirmaciones se basan
+  en revisión de código y en artefactos compilados, no en perfiles.
+
