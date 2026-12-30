@@ -1,8 +1,8 @@
-# Wallet UNSAAC — código base de la EPL-UII
+# Wallet UNSAAC — candidata 2.0.0+2
 
 Proyecto Flutter del curso **Desarrollo de Software II (IF616BIN)** de la
 Escuela Profesional de Ingeniería Informática y de Sistemas de la UNSAAC.
-Es el punto de partida de la **Evaluación Práctica de Laboratorio de la
+Resultado de la **Evaluación Práctica de Laboratorio de la
 Unidad II (EPL-UII)**: «Wallet UNSAAC: del prototipo al producto».
 
 - **Versión:** `2.0.0+2` (release candidate 2).
@@ -13,10 +13,7 @@ Unidad II (EPL-UII)**: «Wallet UNSAAC: del prototipo al producto».
   líneas alcanza **81,98 %**. Los hitos 1 a 4 están implementados y el release
   candidate compila en **APK** y **AAB** (firma condicional).
 
-> Este repositorio **no contiene la solución**. Los `TODO(hitoN)` marcan los
-> puntos que debes completar con ayuda de la guía y de la IA generativa. Lee la
-> guía antes de pedir código: el método Devin exige contexto, alcance,
-> criterios de aceptación y verificación.
+El modo demo utiliza datos en memoria. Un nuevo proceso restablece los ejemplos. Para comprobar persistencia entre sesiones se requiere configurar Firebase.
 
 ## Inicio rápido
 
@@ -27,11 +24,11 @@ Android Studio con SDK de Android y un emulador/dispositivo; Git.
 flutter pub get
 flutter analyze
 flutter test test/base          # línea base: debe pasar
-flutter test test/acceptance    # hitos pendientes: falla al inicio
+flutter test test/acceptance    # 46 casos de aceptación
 flutter run                      # modo demo, sin Firebase
 ```
 
-Credenciales del modo demo: `demo@unsaac.edu.pe` / `demo1234`.
+En la pantalla de acceso, usar el botón para completar las credenciales demo.
 
 ### Modos de ejecución
 
@@ -107,7 +104,7 @@ Decisiones relevantes:
    por constructor, lo que permite pruebas deterministas con `bloc_test`,
    `mocktail` y `fake_cloud_firestore`.
 
-## Mapa de trabajo (TODOs y pruebas de aceptación)
+## Mapa de trabajo (pruebas de aceptación)
 
 | Hito | Sesiones | Qué falta | Archivos clave | Pruebas de aceptación |
 |---|---|---|---|---|
@@ -206,24 +203,9 @@ La documentación oficial está en <https://open-meteo.com/en/docs>. El cliente
 poder probarse con `MockClient`. La tarjeta del panel muestra carga, éxito y
 error con acción de reintento.
 
-## Flujo de trabajo Git sugerido
+## Identificación de la entrega
 
-```bash
-# Si el repositorio aún no está inicializado:
-git init
-git add .
-git commit -m "chore: línea base del release candidate 2.0"
-
-git switch -c release/2.0-rc2
-# commits atómicos por hito; mensajes en imperativo y con alcance
-git commit -m "feat(wallet): implementa MovementUpdated y manejo de errores"
-# ...
-git tag -a v2.0.0-rc2 -m "Release candidate 2 de Wallet UNSAAC"
-git push origin release/2.0-rc2 --tags
-```
-
-El informe debe poder rastrear cada cambio a un commit, un prompt y una prueba.
-Evita un único commit gigante: impide evaluar el proceso y la autoría.
+La base es 1e70edd. Comprobar la rama release/2.0-rc2 y la referencia v2.0.0-rc2 con git log --oneline --decorate. Las dependencias se fijan mediante pubspec.lock. La configuración externa de Firebase puede ubicarse en cualquier directorio privado. Sustituir la ruta del ejemplo por la ruta del archivo propio. Consultar los nombres requeridos en lib/firebase_options.dart.
 
 ## Documentación de apoyo
 
@@ -232,11 +214,6 @@ Evita un único commit gigante: impide evaluar el proceso y la autoría.
 - `docs/seguridad.md`: revisión de seguridad y reglas (plantilla).
 - `docs/rendimiento.md`: medición de cálculo local y perfil Android pendiente.
 - `docs/bitacora_prompts.md`: registro de prompts y correcciones (plantilla).
-- `../01_Guia_Evaluacion/`: guía con el método Devin, prompts P0–P9 y
-  criterios de aceptación.
-- `../02_Plantilla_Informe/`: formato común del informe.
-- `../04_Rubrica/`: rúbrica analítica de 100 puntos.
-
 ## Limitaciones y pendientes del release candidate
 
 Resueltas en H1–H5: edición de movimientos (H1), restauración de sesión y rutas
@@ -246,8 +223,7 @@ artefactos de release (H5).
 
 Pendientes de laboratorio (no bloqueantes para el código):
 
-- Sin dispositivo/emulador Android: no se verificó instalación, arranque ni
-  CRUD real contra Firestore desde un dispositivo.
+- El APK se instaló en un OPPO CPH2639 con Android 16. Se verificaron el acceso demo, el saldo, el panel y las gráficas. No se acreditó el CRUD con Firebase remoto.
 - La firma de release usa las claves de debug como respaldo porque no hay
   `key.properties` local; para distribución real se requiere un almacén propio.
 - La etiqueta `v2.0.0-rc2` se crea solo al cierre de la entrega.
@@ -256,7 +232,7 @@ El verificador oficial con --coverage terminó con 0 fallos y un aviso por el c�
 
 ## Uso de IA
 
-Codex intervino en F0–F2, DeepSeek mediante Cline en F3–F4 y DeepSeek seguido por Codex en F5. Ver docs/bitacora_prompts.md.
+Codex intervino en F0–F2, DeepSeek mediante Cline en F3–F4 y DeepSeek seguido por Codex en F5. Codex consolidó el informe y auditó la entrega en F6 y F7. Ver docs/bitacora_prompts.md.
 
 La evaluación permite Devin (devin.ai, Cognition) u otra IA generativa. No se
 califica la marca, sino el método: contexto, alcance, criterios verificables,

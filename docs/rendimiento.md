@@ -1,5 +1,7 @@
 # Informe breve de rendimiento — Wallet UNSAAC RC 2
 
+> Corte de H5. La actualización de F6 y F7 consta al final.
+
 ## 1. Entorno de medición
 
 | Elemento | Valor |
@@ -55,3 +57,7 @@ flutter build appbundle --release # app-release.aab (53,46 MiB)
 ## 6. Medición aislada del cálculo
 
 `flutter test tool/benchmark_panel.dart` procesa 1000 egresos distribuidos en doce meses y comprueba el saldo en cada pasada. En Windows, tras diez pasadas de calentamiento, cien muestras dieron una mediana de 455,5 µs y un percentil 95 de 1073 µs. Solo se cronometra DashboardCalculator.calculate. El recorrido demo verifica las gráficas y el filtro. Los tiempos de renderizado, memoria y red requieren perfilado en Android.
+
+## Actualización de F6 y F7 · 29/12/2026
+
+Se instaló el APK demo en un OPPO CPH2639 con Android 16. ADB registró una apertura en frío de 3025 ms, una muestra de 94 514 kB de PSS y dos fotogramas tardíos entre 40 observados por Android. No son mediciones del motor de Flutter en DevTools. Se probó el aislamiento en el emulador de Firestore. La comprobación remota con dos cuentas y la firma de distribución no se realizaron. El APK usa Android Debug.

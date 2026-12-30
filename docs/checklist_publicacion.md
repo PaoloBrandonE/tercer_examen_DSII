@@ -7,7 +7,7 @@
 - [x] `minSdk`/`targetSdk`/`compileSdk` delegados en Flutter (SDK 36.1.0).
 - [x] `android.permission.INTERNET` en el manifiesto principal (no solo debug).
 - [x] Compilación release: `flutter build apk` y `flutter build appbundle` OK.
-- [ ] Ejecución en dispositivo/emulador: **pendiente** (sin dispositivo Android).
+- [x] Inicio demo en OPPO CPH2639 con Android 16.
 
 ## 2. Firma y AAB
 
@@ -39,12 +39,12 @@
 
 | Evidencia | Archivo o captura | Estado |
 |---|---|---|
-| `flutter analyze` | `documentacion_auditoria/evidencias/H5/raw/analyze.txt` | Listo |
+| `flutter analyze` | `documentacion_auditoria/evidencias/F7/analyze.txt` | Listo |
 | `flutter test` | 100/100 · suite completa | Listo |
 | Cobertura | 81,98 % (`lcov.info`) | Listo |
 | Reglas probadas | `hito3_rules_test.dart` (2/2) + fake | Listo |
 | AAB/APK | `build/app/outputs/...` (hash en release.txt) | Listo |
-| Instalación en dispositivo | — | Pendiente (sin dispositivo) |
+| Instalación en dispositivo | Anexo B, B5 y B6 | Demo comprobada |
 | Revisión de seguridad | `docs/seguridad.md` | Listo |
 
 ## 6. Cierre
@@ -53,6 +53,6 @@
 
 - [x] README actualizado con estado final, comandos y limitaciones.
 - [x] `docs/seguridad.md` y `docs/rendimiento.md` completos.
-- [ ] Tag `v2.0.0-rc2`: **no creado aún** (pendiente de autorización y cierre).
-- [ ] Informe PDF: pendiente de Fase 6.
-- [ ] Defensa individual: pendiente de Fase 7.
+- [ ] Tag `v2.0.0-rc2`: verificar localmente con git tag -n y git rev-parse HEAD.
+- [x] DOCX y PDF preparados en F6. Firma individual por completar.
+- [ ] Defensa individual: requiere exposición personal.

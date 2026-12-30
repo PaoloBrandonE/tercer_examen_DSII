@@ -1,8 +1,6 @@
 # Bitácora de prompts — Wallet UNSAAC RC 2
 
-> **Plantilla.** Registra aquí cada ejecución relevante. El informe incluye una
-> versión resumida; conserva esta bitácora en el repositorio para trazabilidad.
-> No pegues secretos ni datos personales.
+> Registro técnico de intervenciones. P0 y P1 comparten una solicitud. Las síntesis de P4 a P8 no sustituyen las transcripciones originales.
 
 | ID | Fecha | Herramienta / modelo | Hito | Prompt (resumen) | Respuesta de la IA (síntesis) | Decisión (aceptado / corregido / rechazado) | Verificación |
 |---|---|---|---|---|---|---|---|
@@ -16,7 +14,7 @@
 | P6 | 29/12/2026 | DeepSeek mediante Cline | H4 | Cálculo del panel (filtros, categorías, serie mensual) y gráficas PieChart/BarChart. | `DashboardCalculator` completo; `CategoryChart` y `MonthlyChart` con estados vacíos. | Implementación registrada, revisión humana pendiente | H4 panel 11/11, propias 4/4, suite 95/95, cobertura 80,01 %. |
 | P7 | 29/12/2026 | DeepSeek mediante Cline | H5 | Calidad: pruebas, cobertura, seguridad y rendimiento. | Suite 98/98 (22 propias), cobertura 81,15 %, escaneo de secretos limpio, revisión de rendimiento documentada. | Implementación registrada, revisión humana pendiente | analyze limpio, test 98/98, cobertura 81,15 %. |
 | P8 | 29/12/2026 | DeepSeek mediante Cline | H5 | Release: manifest, firma condicional, artefactos y documentación. | INTERNET en main, key.properties.example, signingConfigs condicional, docs y checklist completados. | Implementación registrada, revisión humana pendiente | `flutter build apk` y `appbundle` OK (53,5 MB). |
-| P9 | | | Cierre | | | | |
+| P9 | 29/12/2026 | Codex | Cierre | Revisar el diff desde 1e70edd, la suite original, reglas, documentación y artefactos sin publicar. | 17 archivos docentes idénticos, APK y AAB verificados. | Se corrigieron las instrucciones desactualizadas tras la revisión. | flutter analyze, test, cobertura y script oficial. |
 
 ## Reanudación de H5 del 29/12/2026
 
@@ -25,3 +23,7 @@ Una solicitud de continuidad a OpenAI Codex abarcó P7 (calidad) y P8 (release).
 - P4–P6 de DeepSeek mediante Cline corresponden a 7e00950, 5e08f45, 568dd65 y e6ec542. P7 y P8 corresponden a b87a830, d0a9d59 y bffe355.
 - P7, revisión de Codex en 42e14df y f175316. Un tipo incorrecto del clima acababa en error genérico y se truncaban códigos fraccionarios. Se verificó el error de formato y se limitaron los campos y montos en reglas. Se agregó el recorrido demo con gráficos y filtro. El emulador aprobó 22 comprobaciones. Suite 100/100 y 1165/1421 líneas.
 - P8, verificación de Codex. La compilación sin pub conservaba el registro de integration_test. La regeneración normal produjo APK y AAB. El script detectó el JSON local ignorado y se conservó fuera del proyecto. Segunda ejecución sin fallos. Evidencias en script2.txt, release.txt y bundletool.txt.
+
+## F6 y P9 · 29/12/2026
+
+F6 incorporó el arranque y las capturas del OPPO al informe. En P9 se revisaron las diferencias entre la base, el código de H5 y los registros. El APK y el AAB de la candidata se generaron con la configuración por defecto. El analizador terminó limpio, pasaron 100 pruebas y se cubrieron 1165 de 1421 líneas. Se comprobaron 22 operaciones adicionales en el emulador de Firestore. El resultado físico de F6 corresponde a la demo. No se confirmó la persistencia remota ni se reprodujo la pérdida de un movimiento comunicada al volver a la aplicación. El código de aplicación y los casos docentes permanecieron sin cambios en P9. Revisión individual y defensa a cargo del estudiante.

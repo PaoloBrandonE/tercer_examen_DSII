@@ -1,5 +1,7 @@
 # Revisión de seguridad — Wallet UNSAAC RC 2
 
+> Corte de H5. La actualización de F6 y F7 consta al final.
+
 ## 1. Alcance y modelo de amenazas
 
 - Activos: datos financieros del usuario, credenciales de acceso y configuración
@@ -105,3 +107,7 @@ grep -RInE 'AIza[0-9A-Za-z_-]{25,}|BEGIN (RSA |EC )?PRIVATE KEY' lib android doc
 El emulador de Firestore ejecutó 22 controles. El propietario pudo crear, leer, listar, editar y borrar. Se denegaron esas cinco operaciones a otra cuenta y al cliente sin sesión. También se denegaron siete escrituras inválidas. Las pruebas con dobles no ejecutan reglas. No se modificó la nube.
 
 Se inspeccionaron nombres y patrones en el historial. Las coincidencias de Gradle leen propiedades externas. El script docente también examina archivos ignorados y detectó la copia local de google-services.json. Tras conservarla fuera del árbol pasó sin fallos. Los registros nuevos se filtraron. Los originales locales requieren revisión antes de compartirlos.
+
+## Actualización de F6 y F7 · 29/12/2026
+
+Se instaló el APK demo en un OPPO CPH2639 con Android 16. ADB registró una apertura en frío de 3025 ms, una muestra de 94 514 kB de PSS y dos fotogramas tardíos entre 40 observados por Android. No son mediciones del motor de Flutter en DevTools. Se probó el aislamiento en el emulador de Firestore. La comprobación remota con dos cuentas y la firma de distribución no se realizaron. El APK usa Android Debug.
