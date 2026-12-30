@@ -22,9 +22,14 @@ service cloud.firestore {
       }
 
       function hasValidShape() {
-        return request.resource.data.title is string
+        return request.resource.data.keys().hasOnly(
+              ['title', 'category', 'amount', 'type', 'date'])
+            && request.resource.data.title is string
+            && request.resource.data.title.matches('.*[^[:space:]].*')
             && request.resource.data.category is string
+            && request.resource.data.category.matches('.*[^[:space:]].*')
             && request.resource.data.amount is number
+            && request.resource.data.amount > 0
             && request.resource.data.type in ['income', 'expense']
             && request.resource.data.date is timestamp;
       }

@@ -30,24 +30,32 @@ class WeatherSnapshot extends Equatable {
   }) {
     final current = json['current'];
     if (current is! Map<String, dynamic>) {
-      throw const FormatException('La respuesta no contiene el bloque current.');
+      throw const FormatException(
+        'La respuesta no contiene el bloque current.',
+      );
     }
 
-    final temperature = (current['temperature_2m'] as num?)?.toDouble();
-    final wind = (current['wind_speed_10m'] as num?)?.toDouble();
-    final code = (current['weather_code'] as num?)?.toInt();
-    if (temperature == null || wind == null || code == null) {
+    final temperature = current['temperature_2m'];
+    final wind = current['wind_speed_10m'];
+    final code = current['weather_code'];
+    if (temperature is! num ||
+        !temperature.isFinite ||
+        wind is! num ||
+        !wind.isFinite ||
+        code is! num ||
+        !code.isFinite ||
+        code != code.toInt()) {
       throw const FormatException(
-        'Faltan temperature_2m, wind_speed_10m o weather_code.',
+        'Campos meteorológicos ausentes o inválidos.',
       );
     }
 
     return WeatherSnapshot(
       location: location,
-      temperatureC: temperature,
-      windKmh: wind,
-      weatherCode: code,
-      description: descriptionForCode(code),
+      temperatureC: temperature.toDouble(),
+      windKmh: wind.toDouble(),
+      weatherCode: code.toInt(),
+      description: descriptionForCode(code.toInt()),
     );
   }
 

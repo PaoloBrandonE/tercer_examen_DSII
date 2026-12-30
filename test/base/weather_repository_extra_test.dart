@@ -15,6 +15,28 @@ import 'package:wallet_unsaac/features/weather/presentation/blocs/weather_state.
 /// Complementan las de aceptación con casos no cubiertos: un código 401, un
 /// JSON que no es mapa y un reintento que vuelve a fallar.
 void main() {
+  test(
+    'rechaza texto numérico y códigos meteorológicos fraccionarios',
+    () async {
+      for (final fields in [
+        '"temperature_2m":"15","weather_code":0',
+        '"temperature_2m":15,"weather_code":1.5',
+      ]) {
+        final repository = HttpWeatherRepository(
+          client: MockClient(
+            (_) async =>
+                http.Response('{"current":{"wind_speed_10m":5,$fields}}', 200),
+          ),
+        );
+        addTearDown(repository.close);
+        await expectLater(
+          repository.fetchCurrent(),
+          throwsA(isA<WeatherFormatException>()),
+        );
+      }
+    },
+  );
+
   group('H4 · resiliencia REST (propias)', () {
     test('un código 401 lanza WeatherHttpException con statusCode 401', () async {
       final repository = HttpWeatherRepository(
