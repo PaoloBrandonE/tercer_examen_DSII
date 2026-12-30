@@ -1,24 +1,38 @@
 rules_version = '2';
 
 // ---------------------------------------------------------------------------
-// REGLAS DE CLOUD FIRESTORE — WALLET UNSAAC
+// REGLAS DE CLOUD FIRESTORE — WALLET UNSAAC (Hito 3)
 //
-// ATENCIÓN: esta es la versión inicial (insegura) del repositorio base.
-// Permite leer y escribir cualquier documento a cualquier cliente. Es una
-// vulnerabilidad deliberada para el Hito 3.
+// Mínimo privilegio: solo el propietario de la ruta `users/{uid}` puede leer
+// o escribir sus movimientos. La propiedad de un movimiento no se puede
+// transferir porque el `uid` de la ruta es fijo y debe coincidir con el del
+// token de sesión (`request.auth.uid`). Firestore deniega por defecto todo lo
+// que no esté explícitamente permitido aquí: no existen comodines globales.
 //
-// TODO(hito3): reemplazar por reglas que:
-//   1. exijan request.auth != null;
-//   2. comparen request.auth.uid == uid;
-//   3. cubran solo users/{uid}/transactions/{txId};
-//   4. no dejen ningún comodín global ni `if true`.
-//
-// Luego valida en el emulador o en Firebase Console con dos usuarios.
+// Validación de datos: en alta y edición se exigen los campos y tipos del
+// modelo (title y category string, amount number, type income|expense y date
+// timestamp). Esto impide escrituras malformadas y conserva el contrato del
+// mapper `MovementMapper` en el servidor.
 // ---------------------------------------------------------------------------
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
+    match /users/{uid}/transactions/{txId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function hasValidShape() {
+        return request.resource.data.title is string
+            && request.resource.data.category is string
+            && request.resource.data.amount is number
+            && request.resource.data.type in ['income', 'expense']
+            && request.resource.data.date is timestamp;
+      }
+
+      allow read: if isOwner();
+      allow create: if isOwner() && hasValidShape();
+      allow update: if isOwner() && hasValidShape();
+      allow delete: if isOwner();
     }
   }
 }
