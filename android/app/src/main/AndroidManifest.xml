@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Requerido por la app en producción: Open-Meteo (HTTP) y Firebase. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="wallet_unsaac"
         android:name="${applicationName}"

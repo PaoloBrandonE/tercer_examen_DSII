@@ -1,0 +1,13 @@
+# Plantilla de credenciales de firma — Wallet UNSAAC.
+#
+# Copia este archivo como `key.properties` (en este mismo directorio `android/`)
+# y rellena los valores con tu almacén de claves REAL. El archivo `key.properties`
+# NO se versiona (está excluido en .gitignore).
+#
+# Si `key.properties` no existe, Gradle firma la variante release con las claves
+# de debug como respaldo, lo que sirve solo para pruebas internas, no para
+# distribución.
+storePassword=<contraseña-del-almacén>
+keyPassword=<contraseña-de-la-clave>
+keyAlias=<alias-de-la-clave>
+storeFile=<ruta/al/almacén.jks>
