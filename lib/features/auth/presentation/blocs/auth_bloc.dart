@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wallet_unsaac/features/auth/data/repositories/auth_error_mapper.dart';
 import 'package:wallet_unsaac/features/auth/domain/entities/app_user.dart';
@@ -28,90 +26,75 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   final AuthRepository _repository;
-  StreamSubscription<AppUser?>? _authSubscription;
+  bool _listening = false;
+  bool _busy = false;
+  int _revision = 0;
 
-  /// Restaura la sesión y se suscribe a los cambios del proveedor.
-  ///
-  /// Comportamiento esperado:
-  /// 1. Cancelar una suscripción anterior, si existe.
-  /// 2. Emitir [AuthLoading].
-  /// 3. Escuchar `repository.authStateChanges()`.
-  /// 4. Emitir [AuthAuthenticated] o [AuthUnauthenticated] según el usuario.
-  /// 5. Si el stream falla, emitir [AuthFailure] con el mensaje del mapper.
-  ///
-  /// TODO(hito2): implementar este flujo. La versión base no restaura la
-  /// sesión: por eso, al reiniciar la app, el usuario vuelve al login.
-  Future<void> _onStarted(
-    AuthStarted event,
-    Emitter<AuthState> emit,
-  ) async {
-    // TODO(hito2): reemplazar por la suscripción real.
-  }
-
-  Future<void> _onSignIn(
-    AuthSignInRequested event,
-    Emitter<AuthState> emit,
-  ) async {
+  Future<void> _onStarted(AuthStarted event, Emitter<AuthState> emit) async {
+    if (_listening) return;
+    _listening = true;
     emit(const AuthLoading());
     try {
-      final user = await _repository.signIn(
-        email: event.email,
-        password: event.password,
+      await emit.forEach<AppUser?>(
+        _repository.authStateChanges(),
+        onData: (user) {
+          _revision++;
+          return _session(user);
+        },
+        onError: (error, _) {
+          _revision++;
+          return AuthFailure(AuthErrorMapper.messageFor(error));
+        },
       );
-      _emitUser(user, emit);
-    } on Exception catch (error) {
-      if (emit.isDone) return;
-      emit(AuthFailure(AuthErrorMapper.messageFor(error)));
+    } catch (error) {
+      if (!emit.isDone) emit(AuthFailure(AuthErrorMapper.messageFor(error)));
+    } finally {
+      _listening = false;
     }
   }
 
-  Future<void> _onSignUp(
-    AuthSignUpRequested event,
+  AuthState _session(AppUser? user) => user == null || user.uid.trim().isEmpty
+      ? const AuthUnauthenticated()
+      : AuthAuthenticated(user);
+
+  // Una notificación posterior del proveedor prevalece sobre un Future tardío.
+  Future<void> _request(
     Emitter<AuthState> emit,
+    Future<AppUser?> Function() call,
   ) async {
+    if (_busy || state is AuthLoading) return;
+    _busy = true;
+    final revision = _revision;
     emit(const AuthLoading());
     try {
-      final user = await _repository.signUp(
-        email: event.email,
-        password: event.password,
-      );
-      _emitUser(user, emit);
-    } on Exception catch (error) {
-      if (emit.isDone) return;
-      emit(AuthFailure(AuthErrorMapper.messageFor(error)));
+      final user = await call();
+      if (!emit.isDone && revision == _revision) emit(_session(user));
+    } catch (error) {
+      if (!emit.isDone && revision == _revision) {
+        emit(AuthFailure(AuthErrorMapper.messageFor(error)));
+      }
+    } finally {
+      _busy = false;
     }
   }
+
+  Future<void> _onSignIn(AuthSignInRequested event, Emitter<AuthState> emit) =>
+      _request(
+        emit,
+        () => _repository.signIn(email: event.email, password: event.password),
+      );
+
+  Future<void> _onSignUp(AuthSignUpRequested event, Emitter<AuthState> emit) =>
+      _request(
+        emit,
+        () => _repository.signUp(email: event.email, password: event.password),
+      );
 
   Future<void> _onSignOut(
     AuthSignOutRequested event,
     Emitter<AuthState> emit,
-  ) async {
-    emit(const AuthLoading());
-    try {
-      await _repository.signOut();
-      _emitUser(null, emit);
-    } on Exception catch (error) {
-      if (emit.isDone) return;
-      emit(AuthFailure(AuthErrorMapper.messageFor(error)));
-    }
-  }
-
-  /// Emite el estado de sesión solo si cambió. Evita estados duplicados cuando
-  /// el repositorio también notifica el cambio por `authStateChanges`.
-  void _emitUser(
-    AppUser? user,
-    Emitter<AuthState> emit,
-  ) {
-    if (emit.isDone) return;
-    final AuthState next = user == null
-        ? const AuthUnauthenticated()
-        : AuthAuthenticated(user);
-    if (state != next) emit(next);
-  }
-
-  @override
-  Future<void> close() async {
-    await _authSubscription?.cancel();
-    return super.close();
-  }
+  ) => _request(emit, () async {
+    await _repository.signOut();
+    return null;
+  });
 }

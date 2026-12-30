@@ -61,11 +61,9 @@ class _AuthPageState extends State<AuthPage> {
 
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
-          current is AuthAuthenticated || current is AuthFailure,
+          current is AuthFailure,
       listener: (context, state) {
-        if (state is AuthAuthenticated) {
-          context.go(AppRoutes.wallet);
-        } else if (state is AuthFailure) {
+        if (state is AuthFailure) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
