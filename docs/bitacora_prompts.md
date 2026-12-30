@@ -8,7 +8,8 @@
 |---|---|---|---|---|---|---|---|
 | P0 | | | Exploración | | | | |
 | P1 | | | Plan | | | | |
-| P2 | | | H1 | | | | |
+| P2 | 29/12/2026 | Codex | H1 | Guía p. 29 y solicitud de Fase 1. Editar vía repositorio y gestionar errores sin cambiar contratos. | MovementsBloc usa el stream y centraliza escrituras. Tres pruebas propias. | Revisión humana pendiente | H1 6/6, base 33/33, analyze limpio. Suite 44/79, 35 fallos de H2–H4. |
+| P2-R1 | 29/12/2026 | Codex | H1 | Diagnóstico dentro de la misma interacción, sin prompt independiente. El widget no terminaba al cerrar el bloc. | BlocProvider gestiona el cierre y el test verifica isClosed. | Revisión humana pendiente | movements_extra_test.dart 3/3. Ver evidencias H1, 09. |
 | P3 | | | H2 | | | | |
 | P4 | | | H3 | | | | |
 | P5 | | | H4 | | | | |
