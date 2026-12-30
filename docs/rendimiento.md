@@ -5,7 +5,7 @@
 | Elemento | Valor |
 |---|---|
 | Dispositivo / emulador | No disponible en el laboratorio (solo Windows/Chrome/Edge) |
-| Versión de Android | SDK 36.1.0 (sin licencias aceptadas; sin dispositivo) |
+| Versión de Android | SDK 36.1.0 (licencias parcialmente pendientes; sin dispositivo) |
 | Flutter / Dart | 3.44.9 / 3.12.2 |
 | Modo (debug / profile / release) | release (compilación de artefactos) |
 | Fecha de medición | 29/12/2026 |
@@ -37,9 +37,9 @@
 
 ```bash
 flutter analyze          # sin observaciones
-flutter test --coverage  # 98/98 · 81,15 % de líneas
-flutter build apk --release       # app-release.apk (53,52 MB)
-flutter build appbundle --release # app-release.aab (53,47 MB)
+flutter test --coverage  # 100/100 · 81,98 % de líneas
+flutter build apk --release       # app-release.apk (53,52 MiB)
+flutter build appbundle --release # app-release.aab (53,46 MiB)
 ```
 
 ## 5. Conclusión
@@ -51,3 +51,7 @@ flutter build appbundle --release # app-release.aab (53,47 MB)
 - Limitaciones de la medición: sin DevTools/emulador; las afirmaciones se basan
   en revisión de código y en artefactos compilados, no en perfiles.
 
+
+## 6. Medición aislada del cálculo
+
+`flutter test tool/benchmark_panel.dart` procesa 1000 egresos distribuidos en doce meses y comprueba el saldo en cada pasada. En Windows, tras diez pasadas de calentamiento, cien muestras dieron una mediana de 455,5 µs y un percentil 95 de 1073 µs. Solo se cronometra DashboardCalculator.calculate. El recorrido demo verifica las gráficas y el filtro. Los tiempos de renderizado, memoria y red requieren perfilado en Android.

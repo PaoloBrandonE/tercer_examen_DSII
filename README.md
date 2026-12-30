@@ -9,8 +9,8 @@ Unidad II (EPL-UII)**: «Wallet UNSAAC: del prototipo al producto».
 - **Plataforma:** Android (`pe.edu.unsaac.wallet_unsaac`).
 - **Entorno verificado:** Flutter 3.44.9 · Dart 3.12.2.
 - **Estado final (H1–H5):** la app arranca en modo demo, `flutter analyze`
-  está limpio, la suite completa queda en verde (**98/98**) y la cobertura de
-  líneas alcanza **81,15 %**. Los hitos 1 a 4 están implementados y el release
+  está limpio, la suite completa queda en verde (**100/100**) y la cobertura de
+  líneas alcanza **81,98 %**. Los hitos 1 a 4 están implementados y el release
   candidate compila en **APK** y **AAB** (firma condicional).
 
 > Este repositorio **no contiene la solución**. Los `TODO(hitoN)` marcan los
@@ -39,10 +39,9 @@ Credenciales del modo demo: `demo@unsaac.edu.pe` / `demo1234`.
 |---|---|---|
 | Demo (por defecto) | `flutter run` | Auth y billetera en memoria; clima real de Open-Meteo. |
 | Demo sin red | `flutter run --dart-define=USE_LIVE_WEATHER=false` | Clima de respaldo de Cusco. |
-| Firebase | `flutter run --dart-define=USE_FIREBASE=true` | Firebase Auth + Cloud Firestore reales. Requiere `flutterfire configure`. |
+| Firebase | `flutter run --dart-define=USE_FIREBASE=true` | Firebase Auth + Cloud Firestore reales. Añadir `--dart-define-from-file=../../firebase.android.local.json` con la ruta local correcta. |
 
-Si `USE_FIREBASE=true` pero `lib/firebase_options.dart` conserva los
-marcadores `REEMPLAZAR_...`, la app se detiene con un mensaje explícito.
+La configuración se lee en tiempo de compilación desde un archivo externo.
 
 ## Arquitectura
 
@@ -124,13 +123,13 @@ Decisiones relevantes:
 ### Estado final de las pruebas
 
 ```text
-test/           98 pruebas  ✓ todas en verde
-test/base/      52 pruebas  ✓ (30 base + 22 propias)
+test/           100 pruebas  ✓ todas en verde
+test/base/      54 pruebas  ✓ (30 base + 24 propias)
 test/acceptance/ 46 pruebas ✓ (H1 6 + H2 12 + H3 10 + H4 18)
 ```
 
-`flutter test` ejecuta **toda** la suite sin fallos. Se añadieron 22 pruebas
-propias (unitarias, BLoC y widget). Cobertura: **81,15 %** de líneas.
+`flutter test` ejecuta **toda** la suite sin fallos. Se añadieron 24 pruebas
+propias (unitarias, BLoC y widget). Cobertura: **81,98 %** de líneas.
 
 ## Verificación de la entrega
 
@@ -157,16 +156,9 @@ significativas en los flujos críticos.
 
 ## Firebase (H3 y H5)
 
-1. Crea el proyecto en <https://console.firebase.google.com/>.
-2. Registra la app Android con `applicationId` `pe.edu.unsaac.wallet_unsaac`.
-3. Habilita **Authentication → Correo electrónico/contraseña**.
-4. Crea **Cloud Firestore** en modo producción.
-5. Ejecuta `flutterfire configure` y selecciona el proyecto y Android. Esto
-   reemplaza `lib/firebase_options.dart` y puede generar
-   `android/app/google-services.json`.
-6. Despliega las reglas: `firebase deploy --only firestore:rules` (requiere
-   `firebase-tools` y sesión iniciada). También puedes pegarlas en la consola.
-7. Ejecuta `flutter run --dart-define=USE_FIREBASE=true`.
+Usar el proyecto existente y su aplicación Android. Desde la raíz de este repositorio ejecutar
+`flutter run --dart-define=USE_FIREBASE=true --dart-define-from-file=../../firebase.android.local.json`.
+El archivo privado aporta los valores de lib/firebase_options.dart. Conservar google-services.json fuera del árbol. Confirmar el proveedor de correo, la base y las reglas antes de usar cuentas de prueba. No se desplegaron reglas.
 
 Modelo de datos:
 
@@ -181,7 +173,7 @@ users/{uid}/transactions/{txId}
 
 No se versionan `android/app/google-services.json`, `android/key.properties`,
 `*.jks`, `*.keystore`, cuentas de servicio ni contraseñas. `firebase_options.dart`
-contiene claves públicas de identificación; la autorización real vive en las
+lee claves públicas de identificación; la autorización real vive en las
 reglas y en Firebase Auth.
 
 ### Emulador opcional
@@ -238,7 +230,7 @@ Evita un único commit gigante: impide evaluar el proceso y la autoría.
 - `docs/ARQUITECTURA.md`: mapa detallado de capas, flujos y decisiones.
 - `docs/checklist_publicacion.md`: checklist de release que debes completar.
 - `docs/seguridad.md`: revisión de seguridad y reglas (plantilla).
-- `docs/rendimiento.md`: evidencia de perfilado con DevTools (plantilla).
+- `docs/rendimiento.md`: medición de cálculo local y perfil Android pendiente.
 - `docs/bitacora_prompts.md`: registro de prompts y correcciones (plantilla).
 - `../01_Guia_Evaluacion/`: guía con el método Devin, prompts P0–P9 y
   criterios de aceptación.
@@ -260,9 +252,11 @@ Pendientes de laboratorio (no bloqueantes para el código):
   `key.properties` local; para distribución real se requiere un almacén propio.
 - La etiqueta `v2.0.0-rc2` se crea solo al cierre de la entrega.
 
-Actualiza este README y los documentos de `docs/` con tus resultados reales.
+El verificador oficial con --coverage terminó con 0 fallos y un aviso por el cálculo con awk. El emulador local de Firestore aprobó 22 comprobaciones independientes.
 
 ## Uso de IA
+
+Codex intervino en F0–F2, DeepSeek mediante Cline en F3–F4 y DeepSeek seguido por Codex en F5. Ver docs/bitacora_prompts.md.
 
 La evaluación permite Devin (devin.ai, Cognition) u otra IA generativa. No se
 califica la marca, sino el método: contexto, alcance, criterios verificables,

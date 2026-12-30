@@ -12,20 +12,18 @@
 ## 2. Firma y AAB
 
 - [x] `android/key.properties.example` documenta las variables necesarias.
-- [x] `android/key.properties` y el almacén de claves existen **solo** en local
-      (no versionados; excluidos en `.gitignore`).
+- [ ] Firma propia ausente. Los dos artefactos usan Android Debug.
 - [x] `android/app/build.gradle.kts` configura `signingConfigs.release` y lo usa
       en `buildTypes.release` de forma condicional (debug como respaldo).
 - [x] `.gitignore` excluye `key.properties`, `*.jks`, `*.keystore`,
       `google-services.json` y archivos de entorno.
-- [x] `flutter build appbundle --release` genera `app-release.aab` (53,47 MB).
-- [ ] AAB verificado con `bundletool` o variante instalada: **pendiente**
-      (sin dispositivo).
+- [x] `flutter build appbundle --release` genera `app-release.aab` (53,46 MiB).
+- [x] AAB validado por bundletool 1.18.3. Instalación pendiente.
 
 ## 3. Firebase y seguridad
 
 - [x] Reglas de `firestore.rules` escritas; aislamiento probado con dobles
-      (`fake_cloud_firestore`) y prueba estática de reglas.
+      (`fake_cloud_firestore`) y prueba estática de reglas. Emulador local de Firestore con 22 controles aprobados.
 - [x] Sin reglas globales `allow read, write: if true` ni comodines.
 - [x] Sin `google-services.json`, cuentas de servicio, contraseñas ni claves
       privadas en el repositorio.
@@ -42,18 +40,19 @@
 | Evidencia | Archivo o captura | Estado |
 |---|---|---|
 | `flutter analyze` | `documentacion_auditoria/evidencias/H5/raw/analyze.txt` | Listo |
-| `flutter test` | 98/98 · suite completa | Listo |
-| Cobertura | 81,15 % (`lcov.info`) | Listo |
+| `flutter test` | 100/100 · suite completa | Listo |
+| Cobertura | 81,98 % (`lcov.info`) | Listo |
 | Reglas probadas | `hito3_rules_test.dart` (2/2) + fake | Listo |
-| AAB/APK | `build/app/outputs/...` (hash en informe) | Listo |
+| AAB/APK | `build/app/outputs/...` (hash en release.txt) | Listo |
 | Instalación en dispositivo | — | Pendiente (sin dispositivo) |
 | Revisión de seguridad | `docs/seguridad.md` | Listo |
 
 ## 6. Cierre
+
+- [x] Script oficial --coverage con 0 fallos y un aviso por awk.
 
 - [x] README actualizado con estado final, comandos y limitaciones.
 - [x] `docs/seguridad.md` y `docs/rendimiento.md` completos.
 - [ ] Tag `v2.0.0-rc2`: **no creado aún** (pendiente de autorización y cierre).
 - [ ] Informe PDF: pendiente de Fase 6.
 - [ ] Defensa individual: pendiente de Fase 7.
-

@@ -48,7 +48,7 @@ Pruebas de aislamiento realizadas:
 | Caso | Usuario A | Usuario B | Resultado esperado | Evidencia |
 |---|---|---|---|---|
 | Leer colección propia | Sí | — | Permitido | `hito3_firestore_repository_test.dart` (8/8) |
-| Leer colección ajena | — | Sí | Denegado (vacío) | test de aislamiento |
+| Leer colección ajena | — | Sí | Denegado (permiso) | Emulador de Firestore |
 | Crear en ruta ajena | — | Sí | Denegado (regla por uid) | `hito3_rules_test.dart` (2/2) |
 | Cliente sin sesión | — | — | Denegado | `WalletDataException` + regla `request.auth != null` |
 
@@ -92,12 +92,16 @@ grep -RInE 'AIza[0-9A-Za-z_-]{25,}|BEGIN (RSA |EC )?PRIVATE KEY' lib android doc
 |---|---|---|---|---|
 | 1 | Reglas abiertas en la base (`if true`, comodín) | Alto | Reemplazadas por mínimo privilegio (H3) | Resuelto |
 | 2 | Release firmado con claves de debug por defecto | Medio | Firma condicional con `key.properties`; debug solo de respaldo | Mitigado |
-| 3 | Sin verificación real en dispositivo Android | Medio | Documentado como limitación de laboratorio | Aceptado |
+| 3 | Sin verificación real en dispositivo Android | Medio | Documentado como limitación de laboratorio | Pendiente |
 
 ## 7. Conclusión
 
 - Nivel de riesgo residual: **bajo** para el alcance académico.
-- Limitaciones aceptadas: sin emulador/dispositivo para probar aislamiento real
+- Limitaciones pendientes. Sin Android para probar aislamiento real
   y firma de release con claves propias (se usa debug como respaldo).
-- Responsable de la revisión: estudiante (Wallet UNSAAC, DSII-UNSAAC).
+- Comprobación técnica por IA. Revisión del estudiante pendiente.
 
+
+El emulador de Firestore ejecutó 22 controles. El propietario pudo crear, leer, listar, editar y borrar. Se denegaron esas cinco operaciones a otra cuenta y al cliente sin sesión. También se denegaron siete escrituras inválidas. Las pruebas con dobles no ejecutan reglas. No se modificó la nube.
+
+Se inspeccionaron nombres y patrones en el historial. Las coincidencias de Gradle leen propiedades externas. El script docente también examina archivos ignorados y detectó la copia local de google-services.json. Tras conservarla fuera del árbol pasó sin fallos. Los registros nuevos se filtraron. Los originales locales requieren revisión antes de compartirlos.
